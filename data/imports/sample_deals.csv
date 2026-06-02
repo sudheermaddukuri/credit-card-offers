@@ -1,0 +1,6 @@
+deal_id,card_name,issuer,deal_type,title,description,value_usd,expires_at,merchant,is_active
+deal-bilt-001,Bilt Mastercard,Wells Fargo,limited_offer,Double points on Rent Day (1st of month),Earn 2x points on all purchases on the 1st of every month — except rent. Stack with dining and travel for maximum rewards.,0,,true
+deal-usb-001,US Bank Altitude Go Visa Signature,US Bank,sign_up_bonus,Earn $200 in rewards,$200 in rewards after spending $1000 in the first 90 days.,200,,true
+deal-usb-002,US Bank Altitude Go Visa Signature,US Bank,limited_offer,$15 annual streaming credit,Get up to $15 back each year on eligible streaming services (Netflix Hulu Disney+ and more) as a statement credit.,15,,true
+deal-boa-001,Bank of America Customized Cash Rewards,Bank of America,sign_up_bonus,$200 online cash rewards bonus,Earn a $200 online cash rewards bonus after spending $1000 in purchases in the first 90 days.,200,,true
+deal-boa-002,Bank of America Customized Cash Rewards,Bank of America,merchant_offer,Extra 1% back at Preferred Rewards merchants,Bank of America Preferred Rewards members earn 25-75% more rewards on every purchase — potentially 5.25% back in your chosen category.,0,,Preferred Rewards,true

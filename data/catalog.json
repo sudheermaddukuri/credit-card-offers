@@ -591,5 +591,167 @@
       "dining"
     ],
     "deals": []
+  },
+  {
+    "card_name": "Bilt Mastercard",
+    "issuer": "Wells Fargo",
+    "annual_fee": 0.0,
+    "apr_low": 21.49,
+    "apr_high": 29.49,
+    "credit_tier": "good",
+    "reward_travel": 3.0,
+    "reward_dining": 2.0,
+    "reward_groceries": 1.0,
+    "reward_gas": 1.0,
+    "reward_entertainment": 1.0,
+    "reward_other": 1.0,
+    "point_value_cents": 1.25,
+    "welcome_bonus_value": 0.0,
+    "welcome_bonus_spend": 0.0,
+    "welcome_bonus_days": 0,
+    "perks": [
+      "Earn points on rent with no transaction fee",
+      "1x on rent (up to 100k pts/yr)",
+      "Lyft & DoorDash credits",
+      "No foreign transaction fees",
+      "Cell phone protection"
+    ],
+    "apply_url": "https://www.biltrewards.com/card",
+    "tags": [
+      "no_annual_fee",
+      "travel",
+      "dining"
+    ],
+    "card_image": "",
+    "deals": [
+      {
+        "deal_id": "deal-bilt-001",
+        "card_name": "Bilt Mastercard",
+        "issuer": "Wells Fargo",
+        "deal_type": "limited_offer",
+        "title": "Double points on Rent Day (1st of month)",
+        "description": "Earn 2x points on all purchases on the 1st of every month \u2014 except rent. Stack with dining and travel for maximum rewards.",
+        "value_usd": 0.0,
+        "expires_at": null,
+        "merchant": "true",
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "card_name": "US Bank Altitude Go Visa Signature",
+    "issuer": "US Bank",
+    "annual_fee": 0.0,
+    "apr_low": 18.24,
+    "apr_high": 29.99,
+    "credit_tier": "good",
+    "reward_travel": 2.0,
+    "reward_dining": 4.0,
+    "reward_groceries": 2.0,
+    "reward_gas": 2.0,
+    "reward_entertainment": 4.0,
+    "reward_other": 1.0,
+    "point_value_cents": 1.0,
+    "welcome_bonus_value": 200.0,
+    "welcome_bonus_spend": 1000.0,
+    "welcome_bonus_days": 90,
+    "perks": [
+      "4x on dining",
+      "4x on streaming",
+      "2x on groceries & gas",
+      "$15/yr streaming credit",
+      "No annual fee"
+    ],
+    "apply_url": "https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html",
+    "tags": [
+      "no_annual_fee",
+      "dining",
+      "entertainment",
+      "cashback"
+    ],
+    "card_image": "",
+    "deals": [
+      {
+        "deal_id": "deal-usb-001",
+        "card_name": "US Bank Altitude Go Visa Signature",
+        "issuer": "US Bank",
+        "deal_type": "sign_up_bonus",
+        "title": "Earn $200 in rewards",
+        "description": "$200 in rewards after spending $1000 in the first 90 days.",
+        "value_usd": 200.0,
+        "expires_at": null,
+        "merchant": "true",
+        "is_active": true
+      },
+      {
+        "deal_id": "deal-usb-002",
+        "card_name": "US Bank Altitude Go Visa Signature",
+        "issuer": "US Bank",
+        "deal_type": "limited_offer",
+        "title": "$15 annual streaming credit",
+        "description": "Get up to $15 back each year on eligible streaming services (Netflix Hulu Disney+ and more) as a statement credit.",
+        "value_usd": 15.0,
+        "expires_at": null,
+        "merchant": "true",
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "card_name": "Bank of America Customized Cash Rewards",
+    "issuer": "Bank of America",
+    "annual_fee": 0.0,
+    "apr_low": 19.24,
+    "apr_high": 29.24,
+    "credit_tier": "good",
+    "reward_travel": 1.0,
+    "reward_dining": 2.0,
+    "reward_groceries": 2.0,
+    "reward_gas": 3.0,
+    "reward_entertainment": 1.0,
+    "reward_other": 1.0,
+    "point_value_cents": 1.0,
+    "welcome_bonus_value": 200.0,
+    "welcome_bonus_spend": 1000.0,
+    "welcome_bonus_days": 90,
+    "perks": [
+      "3% on a category of your choice (gas/online shopping/dining/travel/drug stores/home improvement)",
+      "2% on grocery stores & wholesale clubs (up to $2,500/quarter combined)",
+      "No annual fee"
+    ],
+    "apply_url": "https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/",
+    "tags": [
+      "no_annual_fee",
+      "cashback",
+      "gas",
+      "groceries"
+    ],
+    "card_image": "",
+    "deals": [
+      {
+        "deal_id": "deal-boa-001",
+        "card_name": "Bank of America Customized Cash Rewards",
+        "issuer": "Bank of America",
+        "deal_type": "sign_up_bonus",
+        "title": "$200 online cash rewards bonus",
+        "description": "Earn a $200 online cash rewards bonus after spending $1000 in purchases in the first 90 days.",
+        "value_usd": 200.0,
+        "expires_at": null,
+        "merchant": "true",
+        "is_active": true
+      },
+      {
+        "deal_id": "deal-boa-002",
+        "card_name": "Bank of America Customized Cash Rewards",
+        "issuer": "Bank of America",
+        "deal_type": "merchant_offer",
+        "title": "Extra 1% back at Preferred Rewards merchants",
+        "description": "Bank of America Preferred Rewards members earn 25-75% more rewards on every purchase \u2014 potentially 5.25% back in your chosen category.",
+        "value_usd": 0.0,
+        "expires_at": null,
+        "merchant": "Preferred Rewards",
+        "is_active": true
+      }
+    ]
   }
 ]
