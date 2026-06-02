@@ -1,0 +1,150 @@
+{% set issuer_bg = {
+  'Chase':                  'from-blue-900 to-blue-700',
+  'American Express':       'from-emerald-900 to-emerald-700',
+  'Capital One':            'from-red-900 to-red-700',
+  'Citi':                   'from-sky-900 to-sky-700',
+  'Discover':               'from-orange-700 to-orange-500',
+  'Wells Fargo':            'from-yellow-900 to-yellow-700',
+  'Bank of America':        'from-red-950 to-red-800',
+  'Goldman Sachs / Apple':  'from-slate-900 to-slate-700',
+}.get(card.issuer, 'from-navy-900 to-navy-800') %}
+
+<div class="p-5 space-y-5">
+
+  {# ── Header band ── #}
+  <div class="rounded-xl bg-gradient-to-br {{ issuer_bg }} text-white p-5 flex items-end justify-between gap-4">
+    <div>
+      <div class="text-xs font-medium opacity-60 mb-1">{{ card.issuer }}</div>
+      <div class="text-xl font-extrabold leading-tight">{{ card.card_name }}</div>
+      {% if card.credit_tier == 'excellent' %}
+      <div class="text-xs opacity-70 mt-1">Recommended credit: Excellent (750+)</div>
+      {% elif card.credit_tier == 'good' %}
+      <div class="text-xs opacity-70 mt-1">Recommended credit: Good (690+)</div>
+      {% else %}
+      <div class="text-xs opacity-70 mt-1">Recommended credit: Fair (630+)</div>
+      {% endif %}
+    </div>
+    <div class="text-right shrink-0">
+      <div class="text-2xl font-black">${{ card.annual_fee | int }}</div>
+      <div class="text-xs opacity-60">annual fee</div>
+    </div>
+  </div>
+
+  {# ── Welcome bonus ── #}
+  {% if card.welcome_bonus_value %}
+  <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
+    <span class="text-2xl shrink-0">🎁</span>
+    <div>
+      <div class="font-semibold text-amber-800 text-sm">Welcome bonus — worth ${{ card.welcome_bonus_value | int }}</div>
+      <div class="text-xs text-amber-700 mt-0.5">
+        Spend ${{ card.welcome_bonus_spend | int }} within {{ card.welcome_bonus_days }} days of account opening
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {# ── Reward rates table ── #}
+  <div>
+    <div class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">Reward rates</div>
+    <div class="bg-slate-50 rounded-xl overflow-hidden divide-y divide-white">
+      {% set reward_rows = [
+        ('✈️', 'Travel', card.reward_travel),
+        ('🍽️', 'Dining', card.reward_dining),
+        ('🛒', 'Groceries', card.reward_groceries),
+        ('⛽', 'Gas', card.reward_gas),
+        ('🎬', 'Entertainment', card.reward_entertainment),
+        ('🛍️', 'Everything else', card.reward_other),
+      ] %}
+      {% for icon, label, rate in reward_rows %}
+      <div class="flex items-center justify-between px-4 py-2.5">
+        <div class="flex items-center gap-2.5 text-sm text-slate-700">
+          <span>{{ icon }}</span>
+          <span>{{ label }}</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <span class="font-bold text-sm {% if rate >= 3 %}text-navy-900{% elif rate >= 2 %}text-slate-700{% else %}text-slate-400{% endif %}">{{ rate | int }}x</span>
+          {% if card.point_value_cents != 1.0 %}
+          <span class="text-xs text-slate-400">(≈{{ "%.1f"|format(rate * card.point_value_cents) }}¢/$ spent)</span>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% if card.point_value_cents != 1.0 %}
+    <div class="text-xs text-slate-400 mt-1.5 px-1">Points estimated at {{ card.point_value_cents }}¢ each when redeemed for travel</div>
+    {% endif %}
+  </div>
+
+  {# ── Active deals ── #}
+  {% set active_deals = card.deals | selectattr('is_active') | list %}
+  {% if active_deals %}
+  <div>
+    <div class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">Current deals & offers</div>
+    <div class="space-y-2">
+      {% for deal in active_deals %}
+      <div class="border border-slate-100 rounded-xl p-3.5 flex items-start gap-3">
+        <span class="text-lg shrink-0">
+          {% if deal.deal_type == 'sign_up_bonus' %}🎁
+          {% elif deal.deal_type == 'limited_offer' %}⚡
+          {% else %}🏷️{% endif %}
+        </span>
+        <div class="min-w-0">
+          <div class="font-medium text-sm text-slate-800">{{ deal.title }}</div>
+          <div class="text-xs text-slate-500 mt-0.5">{{ deal.description }}</div>
+          {% if deal.expires_at %}
+          <div class="text-xs text-red-500 mt-1 font-medium">Expires {{ deal.expires_at }}</div>
+          {% endif %}
+          {% if deal.merchant %}
+          <div class="text-xs text-slate-400 mt-0.5">at {{ deal.merchant }}</div>
+          {% endif %}
+        </div>
+        {% if deal.value_usd %}
+        <div class="shrink-0 text-right">
+          <div class="text-sm font-bold text-emerald-600">${{ deal.value_usd | int }}</div>
+          <div class="text-xs text-slate-400">value</div>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {# ── Perks ── #}
+  {% if card.perks %}
+  <div>
+    <div class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">Card perks</div>
+    <ul class="space-y-1.5">
+      {% for perk in card.perks %}
+      <li class="flex items-start gap-2 text-sm text-slate-700">
+        <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        {{ perk }}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {# ── APR + footer ── #}
+  <div class="border-t border-slate-100 pt-4 flex items-center justify-between flex-wrap gap-3">
+    <div class="text-xs text-slate-400">
+      APR: {{ card.apr_low }}% – {{ card.apr_high }}% variable
+    </div>
+    {% if card.apply_url %}
+    <a
+      href="{{ card.apply_url }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
+    >
+      Apply now
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+      </svg>
+    </a>
+    {% endif %}
+  </div>
+
+</div>

@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block content %}
+
+{# ─── HERO ───────────────────────────────────────────────────────────────── #}
+<section class="bg-white border-b border-slate-100">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 text-center">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight leading-tight">
+      Find your perfect credit card
+    </h1>
+    <p class="mt-3 text-slate-500 text-base sm:text-lg max-w-xl mx-auto">
+      Tell us how you spend — we'll show you exactly which card earns you the most.
+    </p>
+  </div>
+</section>
+
+{# ─── MAIN CONTENT (Alpine state wraps everything) ────────────────────────── #}
+<div
+  x-data="{
+    personaId: '{{ active_persona.id }}',
+    intensity: {
+      travel: '{{ intensity.travel }}',
+      dining: '{{ intensity.dining }}',
+      groceries: '{{ intensity.groceries }}',
+      gas: '{{ intensity.gas }}',
+      entertainment: '{{ intensity.entertainment }}',
+      other: '{{ intensity.other }}'
+    },
+    get hxVals() {
+      return JSON.stringify({
+        persona_id: this.personaId,
+        travel: this.intensity.travel,
+        dining: this.intensity.dining,
+        groceries: this.intensity.groceries,
+        gas: this.intensity.gas,
+        entertainment: this.intensity.entertainment,
+        other: this.intensity.other
+      });
+    },
+    fireUpdate() {
+      this.$nextTick(() => {
+        htmx.trigger(document.getElementById('results-trigger'), 'filter-change');
+      });
+    }
+  }"
+  class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8"
+>
+
+  {# ─── HTMX trigger element (invisible, holds hx-vals) ─────────────────── #}
+  <div
+    id="results-trigger"
+    :hx-vals="hxVals"
+    hx-post="/results"
+    hx-target="#results-section"
+    hx-swap="innerHTML"
+    hx-trigger="filter-change"
+    hx-indicator="#spinner"
+    class="hidden"
+  ></div>
+
+  {# ─── STEP 1: PERSONA PICKER ──────────────────────────────────────────── #}
+  <div>
+    <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-4">Step 1 — Choose your lifestyle</p>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {% for persona in personas %}
+      <button
+        type="button"
+        class="persona-card border border-slate-200 rounded-2xl p-4 text-left cursor-pointer bg-white"
+        :class="personaId === '{{ persona.id }}' ? 'active' : ''"
+        @click="personaId = '{{ persona.id }}'; fireUpdate()"
+      >
+        <div class="text-2xl mb-2">{{ persona.icon }}</div>
+        <div class="font-semibold text-sm">{{ persona.label }}</div>
+        <div
+          class="text-xs mt-1 leading-snug"
+          :class="personaId === '{{ persona.id }}' ? 'text-slate-300' : 'text-slate-400'"
+        >{{ persona.tagline }}</div>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+
+  {# ─── STEP 2: INTENSITY REFINER ───────────────────────────────────────── #}
+  <div>
+    <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-4">
+      Step 2 — How much do you spend in each area?
+      <span class="normal-case font-normal text-slate-400">(optional)</span>
+    </p>
+
+    <div class="bg-white border border-slate-100 rounded-2xl shadow-card overflow-hidden divide-y divide-slate-50">
+      {% set category_meta = {
+        'travel':        {'label': 'Travel',           'icon': '✈️',  'hint': 'Flights, hotels, car rentals'},
+        'dining':        {'label': 'Dining',            'icon': '🍽️', 'hint': 'Restaurants & food delivery'},
+        'groceries':     {'label': 'Groceries',         'icon': '🛒', 'hint': 'Supermarkets & food stores'},
+        'gas':           {'label': 'Gas',               'icon': '⛽', 'hint': 'Fuel & EV charging'},
+        'entertainment': {'label': 'Entertainment',     'icon': '🎬', 'hint': 'Streaming, events & fun'},
+        'other':         {'label': 'Everything else',   'icon': '🛍️', 'hint': 'Shopping, subscriptions & more'}
+      } %}
+
+      {% for cat in categories %}
+      {% set meta = category_meta[cat] %}
+      <div class="flex items-center justify-between px-5 py-3.5 gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="text-lg shrink-0">{{ meta.icon }}</span>
+          <div class="min-w-0">
+            <div class="font-medium text-sm text-slate-800">{{ meta.label }}</div>
+            <div class="text-xs text-slate-400">{{ meta.hint }}</div>
+          </div>
+        </div>
+        <div class="flex gap-1.5 shrink-0">
+          {% for level in ['light', 'moderate', 'heavy'] %}
+          <button
+            type="button"
+            class="intensity-btn text-xs font-medium px-3 py-1.5 rounded-full border border-slate-200 cursor-pointer"
+            :class="intensity.{{ cat }} === '{{ level }}' ? 'active' : 'bg-white text-slate-600 hover:border-slate-400'"
+            @click="intensity.{{ cat }} = '{{ level }}'; fireUpdate()"
+          >{{ level | capitalize }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {# ─── STEP 3: RESULTS ─────────────────────────────────────────────────── #}
+  <div>
+    <div class="flex items-center justify-between mb-4">
+      <p class="text-xs font-semibold uppercase tracking-widest text-slate-400">Step 3 — Your best cards, ranked</p>
+      <div id="spinner" class="htmx-indicator flex items-center gap-1.5 text-xs text-slate-400">
+        <svg class="animate-spin h-3.5 w-3.5" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+        </svg>
+        Updating…
+      </div>
+    </div>
+
+    <div id="results-section">
+      {% include "partials/results.html" %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

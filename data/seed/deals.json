@@ -1,0 +1,98 @@
+[
+  {
+    "deal_id": "deal-001",
+    "card_name": "Chase Sapphire Preferred",
+    "issuer": "Chase",
+    "deal_type": "sign_up_bonus",
+    "title": "Earn 60,000 bonus points",
+    "description": "Earn 60,000 bonus points after spending $4,000 in the first 3 months — worth $750 in travel.",
+    "value_usd": 750,
+    "expires_at": null,
+    "merchant": null,
+    "is_active": true
+  },
+  {
+    "deal_id": "deal-002",
+    "card_name": "American Express Gold Card",
+    "issuer": "American Express",
+    "deal_type": "sign_up_bonus",
+    "title": "Earn 60,000 Membership Rewards® Points",
+    "description": "Earn 60,000 points after spending $6,000 in the first 6 months.",
+    "value_usd": 1000,
+    "expires_at": null,
+    "merchant": null,
+    "is_active": true
+  },
+  {
+    "deal_id": "deal-003",
+    "card_name": "Chase Sapphire Preferred",
+    "issuer": "Chase",
+    "deal_type": "limited_offer",
+    "title": "5x points on Lyft rides",
+    "description": "Earn 5x points on Lyft rides through March 2025 — that's 3x on top of your base travel rewards.",
+    "value_usd": 0,
+    "expires_at": "2025-03-31",
+    "merchant": "Lyft",
+    "is_active": true
+  },
+  {
+    "deal_id": "deal-004",
+    "card_name": "American Express Platinum Card",
+    "issuer": "American Express",
+    "deal_type": "limited_offer",
+    "title": "5x points on flights booked directly",
+    "description": "Earn 5x points on flights booked directly with airlines or through Amex Travel (up to $500K/yr).",
+    "value_usd": 0,
+    "expires_at": null,
+    "merchant": null,
+    "is_active": true
+  },
+  {
+    "deal_id": "deal-005",
+    "card_name": "Capital One Venture Rewards",
+    "issuer": "Capital One",
+    "deal_type": "sign_up_bonus",
+    "title": "Earn 75,000 bonus miles",
+    "description": "Earn 75,000 miles after spending $4,000 in the first 3 months — worth $750 in travel.",
+    "value_usd": 750,
+    "expires_at": null,
+    "merchant": null,
+    "is_active": true
+  },
+  {
+    "deal_id": "deal-006",
+    "card_name": "Citi Double Cash Card",
+    "issuer": "Citi",
+    "deal_type": "sign_up_bonus",
+    "title": "$200 cash back",
+    "description": "Earn $200 cash back after spending $1,500 in the first 6 months.",
+    "value_usd": 200,
+    "expires_at": null,
+    "merchant": null,
+    "is_active": true
+  },
+  {
+    "deal_id": "deal-007",
+    "card_name": "Blue Cash Preferred from Amex",
+    "issuer": "American Express",
+    "deal_type": "limited_offer",
+    "title": "$100 back on Disney Bundle",
+    "description": "Get $7/month back on the Disney Bundle subscription (Disney+, Hulu, ESPN+) as a statement credit.",
+    "value_usd": 84,
+    "expires_at": null,
+    "merchant": "Disney",
+    "is_active": true
+  },
+  {
+    "deal_id": "deal-008",
+    "card_name": "Chase Freedom Unlimited",
+    "issuer": "Chase",
+    "deal_type": "sign_up_bonus",
+    "title": "Earn an extra 1.5% on all purchases",
+    "description": "Earn an additional 1.5% cashback on everything in your first year (up to $20,000 in purchases) — worth up to $300.",
+    "value_usd": 300,
+    "expires_at": null,
+    "merchant": null,
+    "is_active": true
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(uv --version)",
+      "Bash(uv init *)",
+      "Bash(mkdir -p data/seed data/imports src/ccoffers/templates static/img)",
+      "Bash(uv add *)",
+      "Bash(uv run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8000/)",
+      "Bash(uv pip *)",
+      "Bash(uv run uvicorn ccoffers.main:app --host 0.0.0.0 --port 8000 --reload > /tmp/ccoffers.log 2>&1 & *)",
+      "Bash(curl -s http://localhost:8000/)",
+      "Bash(curl -s -X POST http://localhost:8000/results -d 'persona_id=foodie&travel=light&dining=heavy&groceries=moderate&gas=light&entertainment=moderate&other=moderate' -o /dev/null -w '%{http_code}')",
+      "Bash(curl -s \"http://localhost:8000/card/Chase%20Sapphire%20Preferred\" -o /dev/null -w \"%{http_code}\")",
+      "Bash(open http://localhost:8000)",
+      "Bash(python3 -c \"import playwright\")",
+      "Bash(npx playwright *)",
+      "Bash(mkdir -p /tmp/pw_verify)",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(sed -i '' \"s|from 'playwright'|from '/tmp/pw_verify/node_modules/playwright'|\" /tmp/pw_verify/verify.mjs)",
+      "Bash(node /tmp/pw_verify/verify.mjs)",
+      "Bash(node /tmp/pw_verify/verify.cjs)"
+    ],
+    "additionalDirectories": [
+      "/tmp"
+    ]
+  }
+}
